@@ -1,0 +1,17 @@
+{
+  "name": "Definition of Done (DoD) & Testing",
+  "version": "1.0.0",
+  "testing": {
+    "framework": "vitest",
+    "coverage_threshold": 90,
+    "required_tests": ["unit", "integration"],
+    "mocks": "Use internal factories/builders, avoid global mocks."
+  },
+  "dod": [
+    "Linter passes without warnings.",
+    "Tests pass in CI-like environment.",
+    "No TODOs or placeholders.",
+    "Documentation updated (if applicable).",
+    "Types are strictly defined."
+  ]
+}

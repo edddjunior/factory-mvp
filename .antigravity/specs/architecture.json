@@ -1,0 +1,18 @@
+{
+  "name": "Hexagonal Architecture & Clean Code",
+  "version": "1.0.0",
+  "rules": [
+    "Strict separation of layers: Domain -> Application -> Infrastructure.",
+    "Domain must not depend on any external libraries (Prisma, Express, etc.).",
+    "Use Dependency Injection for all infrastructure components.",
+    "Entities must be pure and encapsulate business logic.",
+    "Use Value Objects for domain-specific types.",
+    "Application layer handles orchestration and DTO mapping."
+  ],
+  "enforcement": "Strict",
+  "allowed_imports": {
+    "domain": ["none"],
+    "application": ["domain"],
+    "infrastructure": ["domain", "application", "external"]
+  }
+}

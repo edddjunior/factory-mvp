@@ -1,0 +1,33 @@
+{
+  "name": "GitHub Native Factory Spec",
+  "version": "1.1.0",
+  "issues": {
+    "labels": {
+      "bug": "d73a4a",
+      "feature": "a2eeef",
+      "sdd-verified": "0e8a16",
+      "in-progress": "fbca04"
+    },
+    "automation": {
+      "close_on_merge": true,
+      "assign_to_me": true
+    }
+  },
+  "branching": {
+    "pattern": "feat/{issue_number}-{slug}",
+    "base": "main"
+  },
+  "commits": {
+    "conventional": true,
+    "prefix": "feat: ",
+    "include_issue_number": true
+  },
+  "pull_requests": {
+    "template": "## Context\nFixes #{issue_number}\n\n## Changes\n{summary}\n\n## Verification\n- [x] Linter passed\n- [x] Tests passed\n- [x] CI/CD Checked",
+    "reviewers": ["ai-reviewer"]
+  },
+  "ci_cd": {
+    "provider": "GitHub Actions",
+    "config_path": ".github/workflows/ci.yml"
+  }
+}

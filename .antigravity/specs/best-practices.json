@@ -1,0 +1,23 @@
+{
+  "name": "Elite Engineering Best Practices",
+  "version": "1.0.0",
+  "principles": [
+    "DRY (Don't Repeat Yourself)",
+    "KISS (Keep It Simple, Stupid)",
+    "YAGNI (You Ain't Gonna Need It)",
+    "SOLID Principles (Strict Enforcement)",
+    "Fail-Fast (Validate early, crash explicitly)"
+  ],
+  "anti_patterns": [
+    "Primitive Obsession",
+    "God Object / Monolithic Services",
+    "Logic in Controllers",
+    "Ignoring Promise Rejections"
+  ],
+  "naming": {
+    "classes": "PascalCase",
+    "variables": "camelCase",
+    "constants": "UPPER_SNAKE_CASE",
+    "files": "kebab-case"
+  }
+}

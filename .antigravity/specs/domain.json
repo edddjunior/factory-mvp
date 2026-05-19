@@ -1,0 +1,16 @@
+{
+  "name": "Domain Driven Design Rules",
+  "version": "1.0.0",
+  "rules": [
+    "No primitive obsession: Use branded types or classes for IDs and money.",
+    "Entities must always be in a valid state (validation on constructor).",
+    "Aggregates are the boundary for consistency.",
+    "Domain events should be used for cross-aggregate side effects.",
+    "Repositories are defined in domain as interfaces.",
+    "Immutability by default for Value Objects."
+  ],
+  "constraints": {
+    "no_any": true,
+    "strict_null_checks": true
+  }
+}

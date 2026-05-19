@@ -40,7 +40,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **I. Layered Architecture**: Are Domain, Application, and Infrastructure strictly separated?
+- [ ] **II. Granular Use-Cases**: Is each business action encapsulated in a single file/use-case?
+- [ ] **III. Validation & Errors**: Is input validation handled at the Infrastructure entry point?
+- [ ] **IV. Dependency Injection**: Are all external dependencies interface-based and injected?
+- [ ] **V. TS Integrity**: Is the implementation fully typed without `any`?
+- [ ] **VI. Configuration**: Is there a centralized, typed config module? (No direct `process.env`)
+- [ ] **VII. Testing Strategy**: Are unit tests (domain/app) separated from functional tests (infra)?
+- [ ] **VIII. Observability**: Is structured logging (pino) used instead of `console.log`?
+- [ ] **IX. Style Guide**: Does it follow `kebab-case` and ESLint Flat Config?
 
 ## Project Structure
 
@@ -53,51 +61,28 @@ specs/[###-feature]/
 ├── data-model.md        # Phase 1 output (/speckit.plan command)
 ├── quickstart.md        # Phase 1 output (/speckit.plan command)
 ├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+└── tasks.md             # Phase 2 output (/speckit.tasks command)
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── domain/              # Entities, Value Objects, Repository Interfaces
+│   ├── models/
+│   └── services/
+├── application/         # Use Cases (One file per action), DTOs
+│   ├── use-cases/
+│   └── dtos/
+└── infrastructure/      # Controllers, Persistence Adapters, Config, Mappers
+    ├── web/
+    ├── persistence/
+    └── mappers/
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── unit/                # Domain and Application logic
+├── integration/         # Infrastructure and Layer integration
+└── e2e/                 # Full system flows
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

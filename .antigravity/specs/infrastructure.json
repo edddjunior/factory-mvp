@@ -1,0 +1,21 @@
+{
+  "name": "Infrastructure & Observability",
+  "version": "1.0.0",
+  "standards": {
+    "logging": {
+      "library": "pino",
+      "required_fields": ["correlation_id", "timestamp", "level", "message"],
+      "no_sensitive_data": true
+    },
+    "error_handling": {
+      "use_custom_exceptions": true,
+      "global_error_handler": true,
+      "stack_traces_only_in_dev": true
+    },
+    "database": {
+      "orm": "prisma",
+      "no_raw_queries": true,
+      "migrations_required": true
+    }
+  }
+}

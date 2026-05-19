@@ -93,6 +93,13 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Non-Functional Requirements (Constitution Compliance)
+
+- **NFR-001**: **Configuration**: MUST use a centralized, typed config module. No direct `process.env`.
+- **NFR-002**: **Observability**: MUST use structured logging (Pino) for all layers. No `console.log`.
+- **NFR-003**: **Testing**: MUST have unit tests for Domain/Application and functional tests for Infrastructure.
+- **NFR-004**: **Style**: MUST follow `kebab-case` naming and pass ESLint/Prettier checks.
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
