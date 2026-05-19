@@ -1,0 +1,14 @@
+{
+  "project": "factory-mvp",
+  "status": "Elite/Industrial",
+  "active_shards": [
+    ".antigravity/specs/architecture.json",
+    ".antigravity/specs/best-practices.json",
+    ".antigravity/specs/testing.json"
+  ],
+  "automation": {
+    "harness": ".antigravity/skills/guardian.sh",
+    "docs": ".antigravity/skills/doc_gen.sh"
+  },
+  "token_saving_mode": true
+}

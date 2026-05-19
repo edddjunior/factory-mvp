@@ -1,18 +1,35 @@
 {
-  "name": "Hexagonal Architecture & Clean Code",
-  "version": "1.0.0",
-  "rules": [
-    "Strict separation of layers: Domain -> Application -> Infrastructure.",
-    "Domain must not depend on any external libraries (Prisma, Express, etc.).",
-    "Use Dependency Injection for all infrastructure components.",
-    "Entities must be pure and encapsulate business logic.",
-    "Use Value Objects for domain-specific types.",
-    "Application layer handles orchestration and DTO mapping."
+  "version": "2.0.0",
+  "principles": [
+    {
+      "id": "CLEAN_LAYERS",
+      "name": "Clean Layered Architecture",
+      "rule": "Strict decoupling: Domain -> Application -> Infrastructure.",
+      "constraints": [
+        "Domain: No external dependencies.",
+        "Application: Orchestrates Domain, no Infrastructure details.",
+        "Infrastructure: Implements persistence, web, etc."
+      ]
+    },
+    {
+      "id": "GRANULAR_USE_CASE",
+      "name": "One Action, One File",
+      "rule": "Every business action MUST be a single Use Case file."
+    },
+    {
+      "id": "FAIL_FAST_CONFIG",
+      "name": "12-Factor Config",
+      "rule": "Validate all environment variables at bootstrap. No direct process.env usage."
+    },
+    {
+      "id": "STRUCTURED_OBSERVABILITY",
+      "name": "JSON Logging",
+      "rule": "Use pino for all logs. No console.log. Correlation ID is mandatory."
+    }
   ],
-  "enforcement": "Strict",
-  "allowed_imports": {
-    "domain": ["none"],
-    "application": ["domain"],
-    "infrastructure": ["domain", "application", "external"]
+  "folder_structure": {
+    "src/domain": "Pure business logic (Entities, VOs)",
+    "src/application": "Use Cases and Interfaces",
+    "src/infrastructure": "Concrete implementations (Web, Persistence, Config)"
   }
 }

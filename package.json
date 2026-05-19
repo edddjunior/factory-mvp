@@ -16,9 +16,9 @@
     "test:coverage": "vitest run --coverage",
     "prepare": "husky"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
     "@prisma/client": "^5.14.0",
     "cors": "^2.8.5",

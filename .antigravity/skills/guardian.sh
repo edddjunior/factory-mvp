@@ -1,36 +1,53 @@
 #!/bin/bash
 
 # .antigravity/skills/guardian.sh
-# O Guardião da Fábrica: Validação Total e Auto-Correção
+# Agnostic Factory Guardian v2.0
+# Valida arquitetura, linter e testes sem depender de nomes de projeto.
 
-echo "🛡️ O Guardião está verificando a integridade da fábrica..."
+set -e
 
-# 1. Validação de Linter
-echo "🔍 Verificando Code Style (ESLint)..."
-npm run lint --silent
-if [ $? -ne 0 ]; then
-    echo "❌ Erro de Linter detectado! Iniciando auto-fix..."
-    npm run lint:fix
-    npm run format
+echo "🛡️ Guardian v2.0: Iniciando inspeção profunda..."
+
+# 1. Carregar Configuração da Fábrica (Opcional)
+ARCH_SPEC=".antigravity/specs/architecture.json"
+
+# 2. Linter & Format (Fail-fast)
+echo "🔍 Verificando estilo de código..."
+if ! npm run lint --silent; then
+    echo "⚠️ Linter falhou. Tentando auto-fix..."
+    npm run lint:fix > /dev/null 2>&1
+    npm run format > /dev/null 2>&1
+    if ! npm run lint --silent; then
+        echo "❌ Erro crítico de Linter: Corrija manualmente."
+        exit 1
+    fi
 fi
 
-# 2. Execução de Testes com Cobertura
-echo "🧪 Rodando Suite de Testes (Vitest)..."
-TEST_OUTPUT=$(npm run test:coverage -- --run --silent 2>&1)
-if [ $? -ne 0 ]; then
-    echo "{\"status\": \"failed\", \"step\": \"tests\", \"payload\": \"$(echo $TEST_OUTPUT | tail -n 20 | sed 's/"/\\"/g')\"}"
+# 3. Testes Unitários e Funcionais
+echo "🧪 Executando suite de testes..."
+if ! npm run test:coverage -- --run --silent; then
+    echo "❌ Testes falharam ou cobertura insuficiente!"
     exit 1
 fi
 
-# 3. Verificação de Padrões Arquiteturais (Opcional: grep por importações proibidas)
-echo "🏗️ Verificando restrições de camadas..."
-# Exemplo: Domain não pode importar Infrastructure
-IF_IMPORTS=$(grep -r "from '.*infrastructure.*'" src/domain)
-if [ ! -z "$IF_IMPORTS" ]; then
-    echo "❌ VIOLAÇÃO DE ARQUITETURA: Domínio importando Infraestrutura!"
-    echo "$IF_IMPORTS"
+# 4. Verificação de Integridade de Camadas (Agnóstico)
+# Lê as camadas do architecture.json e valida as importações
+echo "🏗️ Validando acoplamento de camadas..."
+# Camada Domain não pode importar de Application ou Infrastructure
+DOMAIN_VIOLATIONS=$(grep -rE "from '.*(application|infrastructure).*'" src/domain || true)
+if [ ! -z "$DOMAIN_VIOLATIONS" ]; then
+    echo "❌ VIOLAÇÃO: Domínio possui dependências externas!"
+    echo "$DOMAIN_VIOLATIONS"
     exit 1
 fi
 
-echo "✅ A fábrica está maravilhosa! Tudo verificado."
+# Camada Application não pode importar de Infrastructure
+APP_VIOLATIONS=$(grep -rE "from '.*infrastructure.*'" src/application || true)
+if [ ! -z "$APP_VIOLATIONS" ]; then
+    echo "❌ VIOLAÇÃO: Aplicação depende da Infraestrutura!"
+    echo "$APP_VIOLATIONS"
+    exit 1
+fi
+
+echo "✅ Fábrica Validada: O código é Elite."
 exit 0

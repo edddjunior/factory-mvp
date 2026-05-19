@@ -1,23 +1,33 @@
 {
   "name": "Elite Engineering Best Practices",
-  "version": "1.0.0",
-  "principles": [
-    "DRY (Don't Repeat Yourself)",
-    "KISS (Keep It Simple, Stupid)",
-    "YAGNI (You Ain't Gonna Need It)",
-    "SOLID Principles (Strict Enforcement)",
-    "Fail-Fast (Validate early, crash explicitly)"
+  "version": "2.0.0",
+  "last_research": "2026-05-19",
+  "standards": [
+    {
+      "topic": "Runtime",
+      "guideline": "Use Node.js 22+ (LTS). Node 20 is EOL as of April 2026.",
+      "action": "Update engines in package.json and Dockerfile."
+    },
+    {
+      "topic": "Modules",
+      "guideline": "Prefer Native Modules (node:test, fetch, etc.) over external dependencies.",
+      "benefit": "Reduced dependency bloat and faster start times."
+    },
+    {
+      "topic": "Security",
+      "guideline": "Mandatory Zod validation for all inputs. Dependency audit in CI/CD.",
+      "action": "Use guardian.sh for automated audits."
+    },
+    {
+      "topic": "Observability",
+      "guideline": "OpenTelemetry (OTel) for distributed tracing.",
+      "action": "Prepare infrastructure for OTel ingestion."
+    }
   ],
   "anti_patterns": [
-    "Primitive Obsession",
-    "God Object / Monolithic Services",
-    "Logic in Controllers",
-    "Ignoring Promise Rejections"
-  ],
-  "naming": {
-    "classes": "PascalCase",
-    "variables": "camelCase",
-    "constants": "UPPER_SNAKE_CASE",
-    "files": "kebab-case"
-  }
+    "Using EOL runtimes",
+    "Direct process.env access",
+    "Console logging in production",
+    "Blocking the event loop with heavy CPU tasks"
+  ]
 }
