@@ -9,7 +9,7 @@ The agent has been granted full autonomy to perform any task within the **Develo
 - Orchestrating multi-agent workflows.
 
 ## 🛑 Production Guardrails
-To prevent accidental changes to production, the following guardrails are enforced by [guardrail.sh](file:///home/edddjunior/Documents/PROJECTS/test/lab-architecture/boilerplate/.antigravity/skills/guardrail.sh):
+To prevent accidental changes to production, the following guardrails are enforced by [guardrail.sh](file:///home/edddjunior/Documents/PROJECTS/test/factory-mvp/boilerplate/.antigravity/skills/guardrail.sh):
 
 1. **Branch Protection**: 
    - Autonomous commands are **blocked** on `master`, `main`, and `production` branches.

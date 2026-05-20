@@ -1,6 +1,6 @@
-# Lab Architecture Boilerplate
+# Factory MVP
 
-Node.js/TypeScript boilerplate focused on Clean Architecture, 12-Factor principles, and Production Readiness.
+Node.js/TypeScript MVP focused on Clean Architecture, 12-Factor principles, and Production Readiness.
 
 ## 🚀 Key Features
 
@@ -110,4 +110,4 @@ app/
 ## 🤖 Automation Hub
 
 This project includes an automated development pipeline located in `.antigravity/`.
-See [AGENTS.md](file:///home/edddjunior/Documents/PROJECTS/test/lab-architecture/boilerplate/AGENTS.md) for details on the autonomous orchestration.
+See [AGENTS.md](file:///home/edddjunior/Documents/PROJECTS/test/factory-mvp/MVP/AGENTS.md) for details on the autonomous orchestration.

@@ -19,4 +19,4 @@
 - [x] T038 [DOC] Update `README.md` with new SSOT structure
 
 ---
-**Note**: Completed tasks have been moved to [COMPLETED_TASKS.md](file:///home/edddjunior/Documents/PROJECTS/test/lab-architecture/boilerplate/COMPLETED_TASKS.md).
+**Note**: Completed tasks have been moved to [COMPLETED_TASKS.md](file:///home/edddjunior/Documents/PROJECTS/test/factory-mvp/boilerplate/COMPLETED_TASKS.md).

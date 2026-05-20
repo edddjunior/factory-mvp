@@ -1,8 +1,8 @@
 {
-  "name": "lab-architecture-boilerplate",
+  "name": "factory-mvp",
   "version": "2.0.0",
   "type": "module",
-  "description": "Enterprise-grade Node.js/TypeScript boilerplate with clean architecture",
+  "description": "Enterprise-grade Node.js/TypeScript MVP with clean architecture",
   "main": "dist/src/infrastructure/web/server.js",
   "scripts": {
     "start": "node --env-file=.env dist/src/infrastructure/web/server.js",

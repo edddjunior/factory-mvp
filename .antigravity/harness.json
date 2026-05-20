@@ -1,5 +1,5 @@
 {
-  "project_name": "lab-architecture-boilerplate",
+  "project_name": "factory-mvp",
   "stack": "node-ts",
   "version": "2.0.0",
   "harness_path": ".antigravity/harness",

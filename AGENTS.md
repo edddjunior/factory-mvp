@@ -55,3 +55,13 @@ Do not load all rules at once. Use context flags:
 - **Fail-Fast:** If the Architect's plan is ambiguous, stop immediately.
 - **Contract First:** Interface/Test first, then implementation.
 - **Structured Error:** Errors must be returned as JSON to the agent.
+- **Always Use the Pipeline:** Agents must automatically trigger `.antigravity/skills/guardian.sh` after modifications and `.antigravity/skills/doc_gen.sh` to update documentation.
+
+## 🚀 Starting a New Project
+
+When bootstrapping a new project using this pipeline:
+1. Initialize the new repository and copy the `.antigravity/` folder to the root.
+2. Update `.antigravity/harness.json` to reflect the new `project_name` and the specific `stack` you are using.
+3. If using a new stack, create a new folder under `.antigravity/stacks/<your-stack>/` with the specific implementation of the skills (`guardian.sh`, `doc_gen.sh`, etc.).
+4. The generic wrappers in `.antigravity/skills/` will automatically delegate to your stack based on the `harness.json` configuration.
+5. AI Agents: **ALWAYS** read `.antigravity/harness.json` and `AGENTS.md` to self-configure when entering a new workspace.
