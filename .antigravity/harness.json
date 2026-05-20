@@ -1,0 +1,7 @@
+{
+  "project_name": "lab-architecture-boilerplate",
+  "stack": "node-ts",
+  "version": "2.0.0",
+  "harness_path": ".antigravity/harness",
+  "stack_path": ".antigravity/stacks/node-ts"
+}

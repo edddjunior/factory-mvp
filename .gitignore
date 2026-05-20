@@ -1,39 +1,4 @@
-# Build
-dist/
-dist-ssr/
-*.tsbuildinfo
-
-# Dependencies
 node_modules/
-
-# Environment
 .env
-.env.*
-!.env.example
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Tests
+dist/
 coverage/
-.vitest/
-
-# Factory Artifacts (Local)
-.antigravity/scratch/
-.antigravity/docs/project-structure.txt
-.antigravity/docs/domain-entities.txt
-.antigravity/docs/use-cases.txt

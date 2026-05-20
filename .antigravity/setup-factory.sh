@@ -1,19 +1,19 @@
 #!/bin/bash
 
 # .antigravity/setup-factory.sh
-# Guia de configuração da Fábrica de Software
+# Software Factory Setup Guide
 
-echo "🏭 Iniciando Configuração da Fábrica GitHub Native..."
+echo "🏭 Starting GitHub Native Factory Setup..."
 
 # 1. Verificar GitHub CLI
 if ! command -v gh &> /dev/null; then
-    echo "❌ Erro: GitHub CLI (gh) não encontrado. Instale-o ou configure manualmente."
+    echo "❌ Error: GitHub CLI (gh) not found. Install it or configure manually."
     exit 1
 fi
 
 # 2. Obter Token (ou instruir)
-echo "🔑 Você precisará de um Personal Access Token (PAT) com permissões 'repo' e 'workflow'."
-echo "Dica: Você pode gerar um rápido com: gh auth token"
+echo "🔑 You will need a Personal Access Token (PAT) with 'repo' and 'workflow' permissions."
+echo "Tip: You can quickly generate one with: gh auth token"
 echo "---------------------------------------------------"
 
 # 3. Mostrar template de configuração
@@ -35,4 +35,4 @@ EOF
 
 echo ""
 echo "---------------------------------------------------"
-echo "✅ Após salvar, reinicie o Antigravity e diga: 'Antigravity, verifique conexão mcp:github'"
+echo "✅ After saving, restart Antigravity and say: 'Antigravity, verify mcp:github connection'"

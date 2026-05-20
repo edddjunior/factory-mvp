@@ -1,0 +1,3 @@
+- [ ] T030 [TEST] Verify context compression ratios
+- [ ] T031 [TEST] Run end-to-end "Sample Feature" via Hub
+- [ ] T032 [BENCH] Generate Performance Benchmark v4.0

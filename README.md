@@ -1,16 +1,16 @@
-# Boilerplate 2.0.0 Elite Industrial
+# Lab Architecture Boilerplate
 
-Enterprise-grade Node.js/TypeScript boilerplate focused on Clean Architecture, 12-Factor principles, and Production Readiness.
+Node.js/TypeScript boilerplate focused on Clean Architecture, 12-Factor principles, and Production Readiness.
 
 ## 🚀 Key Features
 
 - **Clean Architecture**: Strict separation of Domain, Application, and Infrastructure layers.
 - **Fail-Fast Configuration**: Centralized environment validation using Zod.
-- **Production Observability**: Structured JSON logging with Pino and Correlation ID propagation.
-- **Graceful Shutdown**: Reliable shutdown engine for HTTP and Database connections.
-- **Security First**: Pre-configured Helmet, CORS, and Rate Limiting.
-- **Multi-Stage Docker**: Ultra-slim production images using Distroless.
-- **Development Experience**: Husky, lint-staged, ESLint (Flat Config), and Prettier.
+- **Observability**: Structured JSON logging with Pino and Correlation ID propagation.
+- **Graceful Shutdown**: Reliable shutdown mechanism for HTTP and Database connections.
+- **Security**: Pre-configured Helmet, CORS, and Rate Limiting.
+- **Multi-Stage Docker**: Slim production images using Distroless.
+- **Development Tools**: Husky, lint-staged, ESLint, and Prettier.
 
 ## 🛠️ Tech Stack
 
@@ -58,21 +58,56 @@ npm run dev
 npm run test
 ```
 
-### Docker Production Build
+### Docker Build
 
 ```bash
-docker build -t elite-api .
+docker build -t app-api .
 ```
 
 ## 🏗️ Architecture
 
 ```text
 app/
-├── domain/         # Business Logic (Entities, Value Objects)
-├── application/    # Orchestration (Use Cases)
-└── infrastructure/ # Implementation (Web, DB, External APIs)
+├── docker-compose.yml
+├── Dockerfile
+├── eslint.config.js
+├── package.json
+├── package-lock.json
+├── prisma
+│   └── schema.prisma
+├── src
+│   ├── application
+│   ├── domain
+│   │   └── errors
+│   │       └── app-error.ts
+│   └── infrastructure
+│       ├── config
+│       │   └── env.ts
+│       ├── observability
+│       │   └── logger.ts
+│       ├── persistence
+│       │   └── database.ts
+│       └── web
+│           ├── app.ts
+│           ├── routes
+│           │   └── health-routes.ts
+│           └── server.ts
+├── tests
+│   ├── functional
+│   │   ├── config.test.ts
+│   │   ├── health.test.ts
+│   │   ├── logging.test.ts
+│   │   ├── security.test.ts
+│   │   ├── shutdown-manual.ts
+│   │   └── shutdown.test.ts
+│   └── unit
+├── tsconfig.json
+└── vitest.config.ts
+
+15 directories, 21 files
 ```
 
-## 📜 Constitution
+## 🤖 Automation Hub
 
-This project follows the **Lab Architecture Constitution**. See `.specify/memory/constitution.md` for details.
+This project includes an automated development pipeline located in `.antigravity/`.
+See [AGENTS.md](file:///home/edddjunior/Documents/PROJECTS/test/lab-architecture/boilerplate/AGENTS.md) for details on the autonomous orchestration.

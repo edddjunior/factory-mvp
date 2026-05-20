@@ -1,6 +1,0 @@
-{
-  "app/**/*.ts": [
-    "eslint --fix",
-    "prettier --write"
-  ]
-}

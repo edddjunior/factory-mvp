@@ -1,0 +1,38 @@
+app/
+├── docker-compose.yml
+├── Dockerfile
+├── eslint.config.js
+├── package.json
+├── package-lock.json
+├── prisma
+│   └── schema.prisma
+├── src
+│   ├── application
+│   ├── domain
+│   │   └── errors
+│   │       └── app-error.ts
+│   └── infrastructure
+│       ├── config
+│       │   └── env.ts
+│       ├── observability
+│       │   └── logger.ts
+│       ├── persistence
+│       │   └── database.ts
+│       └── web
+│           ├── app.ts
+│           ├── routes
+│           │   └── health-routes.ts
+│           └── server.ts
+├── tests
+│   ├── functional
+│   │   ├── config.test.ts
+│   │   ├── health.test.ts
+│   │   ├── logging.test.ts
+│   │   ├── security.test.ts
+│   │   ├── shutdown-manual.ts
+│   │   └── shutdown.test.ts
+│   └── unit
+├── tsconfig.json
+└── vitest.config.ts
+
+15 directories, 21 files
