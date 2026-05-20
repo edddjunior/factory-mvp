@@ -6,11 +6,11 @@
   "main": "dist/infrastructure/web/server.js",
   "scripts": {
     "start": "node dist/infrastructure/web/server.js",
-    "dev": "tsx watch src/infrastructure/web/server.ts",
+    "dev": "tsx watch app/infrastructure/web/server.ts",
     "build": "tsc",
-    "lint": "eslint 'src/**/*.ts'",
-    "lint:fix": "eslint 'src/**/*.ts' --fix",
-    "format": "prettier --write 'src/**/*.ts'",
+    "lint": "eslint 'app/**/*.ts'",
+    "lint:fix": "eslint 'app/**/*.ts' --fix",
+    "format": "prettier --write 'app/**/*.ts'",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@prisma/client": "^5.14.0",
+    "compression": "^1.8.1",
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "express-rate-limit": "^7.2.0",
@@ -30,22 +31,24 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
-    "@types/node": "^20.12.12",
+    "@types/node": "^22.0.0",
     "@types/supertest": "^6.0.2",
-    "@typescript-eslint/eslint-plugin": "^7.10.0",
-    "@typescript-eslint/parser": "^7.10.0",
-    "eslint": "^9.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.59.4",
+    "@typescript-eslint/parser": "^8.59.4",
+    "@vitest/coverage-v8": "^4.1.6",
+    "eslint": "^10.4.0",
     "eslint-config-prettier": "^9.1.0",
     "husky": "^9.0.11",
     "lint-staged": "^15.2.4",
+    "pino-pretty": "^11.0.0",
     "prettier": "^3.2.5",
     "prisma": "^5.14.0",
-    "pino-pretty": "^11.0.0",
     "supertest": "^7.0.0",
     "tsx": "^4.10.5",
-    "typescript": "^5.4.5",
-    "vitest": "^1.6.0"
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.6"
   }
 }

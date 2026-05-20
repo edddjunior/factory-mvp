@@ -28,8 +28,8 @@
     }
   ],
   "folder_structure": {
-    "src/domain": "Pure business logic (Entities, VOs)",
-    "src/application": "Use Cases and Interfaces",
-    "src/infrastructure": "Concrete implementations (Web, Persistence, Config)"
+    "app/domain": "Pure business logic (Entities, VOs)",
+    "app/application": "Use Cases and Interfaces",
+    "app/infrastructure": "Concrete implementations (Web, Persistence, Config)"
   }
 }

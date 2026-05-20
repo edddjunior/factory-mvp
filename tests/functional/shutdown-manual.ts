@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 
-const entryPoint = path.join(process.cwd(), 'src/infrastructure/web/server.ts');
+const entryPoint = path.join(process.cwd(), 'app/infrastructure/web/server.ts');
 
 const child = spawn('npx', ['tsx', entryPoint], {
   env: {

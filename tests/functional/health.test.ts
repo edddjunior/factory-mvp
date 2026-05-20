@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
-import { app } from '../../src/infrastructure/web/app.js';
-import { db } from '../../src/infrastructure/persistence/database.js';
+import { app } from '../../app/infrastructure/web/app.js';
+import { db } from '../../app/infrastructure/persistence/database.js';
 
 // Mock the database client
-vi.mock('../../src/infrastructure/persistence/database.js', () => ({
+vi.mock('../../app/infrastructure/persistence/database.js', () => ({
   db: {
     $queryRaw: vi.fn(),
   },

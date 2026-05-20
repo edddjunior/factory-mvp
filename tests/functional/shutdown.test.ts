@@ -5,7 +5,7 @@ import path from 'node:path';
 describe('Graceful Shutdown Functional Test', () => {
   it('should exit with code 0 and log shutdown messages when SIGTERM is received', () => {
     return new Promise((resolve, reject) => {
-      const entryPoint = path.join(process.cwd(), 'src/infrastructure/web/server.ts');
+      const entryPoint = path.join(process.cwd(), 'app/infrastructure/web/server.ts');
 
       // Use node directly with tsx import to ensure direct signal propagation
       // This avoids npx/shell signal wrapping issues
@@ -49,11 +49,11 @@ describe('Graceful Shutdown Functional Test', () => {
           // the code should be 0.
           expect(code).toBe(0);
           
-          // Verify our specific test markers
-          expect(stdout).toContain('[TEST_SIGNAL] SIGTERM received');
-          expect(stdout).toContain('[TEST_SIGNAL] HTTP server closed');
-          expect(stdout).toContain('[TEST_SIGNAL] Database connection closed');
-          expect(stdout).toContain('[TEST_SIGNAL] Graceful shutdown completed');
+          // Verify real Pino logs
+          expect(stdout).toContain('SIGTERM received. Starting graceful shutdown...');
+          expect(stdout).toContain('HTTP server closed.');
+          expect(stdout).toContain('Database connection closed.');
+          expect(stdout).toContain('Graceful shutdown completed successfully.');
 
           resolve(true);
         } catch (err) {

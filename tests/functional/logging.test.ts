@@ -7,7 +7,7 @@ const { logEntries } = vi.hoisted(() => {
 });
 
 // 2. Mock the logger with an internal stream
-vi.mock('../../src/infrastructure/observability/logger.js', async () => {
+vi.mock('../../app/infrastructure/observability/logger.js', async () => {
   const { Writable } = await import('node:stream');
   const { default: pino } = await import('pino');
 
@@ -29,14 +29,14 @@ vi.mock('../../src/infrastructure/observability/logger.js', async () => {
 });
 
 // Mock the database client
-vi.mock('../../src/infrastructure/persistence/database.js', () => ({
+vi.mock('../../app/infrastructure/persistence/database.js', () => ({
   db: {
     $queryRaw: vi.fn(),
   },
 }));
 
 // Now import the app
-import { app } from '../../src/infrastructure/web/app.js';
+import { app } from '../../app/infrastructure/web/app.js';
 
 describe('Logging & Correlation Functional Tests', () => {
   beforeEach(() => {

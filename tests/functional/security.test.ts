@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
-import { app } from '../../src/infrastructure/web/app.js';
+import { app } from '../../app/infrastructure/web/app.js';
 
 // Mock the database client to avoid Prisma initialization errors
-vi.mock('../../src/infrastructure/persistence/database.js', () => ({
+vi.mock('../../app/infrastructure/persistence/database.js', () => ({
   db: {
     $queryRaw: vi.fn(),
   },

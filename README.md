@@ -67,7 +67,7 @@ docker build -t elite-api .
 ## 🏗️ Architecture
 
 ```text
-src/
+app/
 ├── domain/         # Business Logic (Entities, Value Objects)
 ├── application/    # Orchestration (Use Cases)
 └── infrastructure/ # Implementation (Web, DB, External APIs)

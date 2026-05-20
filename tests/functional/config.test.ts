@@ -5,7 +5,7 @@ import path from 'node:path';
 describe('Fail-Fast Configuration Functional Test', () => {
   it('should exit with code 1 and print validation errors when mandatory variables are missing', () => {
     return new Promise((resolve) => {
-      const entryPoint = path.join(process.cwd(), 'src/infrastructure/web/server.ts');
+      const entryPoint = path.join(process.cwd(), 'app/infrastructure/web/server.ts');
 
       // Execute the server using tsx in a separate process
       // We explicitly clear the mandatory environment variables
@@ -24,7 +24,7 @@ describe('Fail-Fast Configuration Functional Test', () => {
       });
 
       child.on('close', (code) => {
-        // According to our implementation in src/infrastructure/config/env.ts,
+        // According to our implementation in app/infrastructure/config/env.ts,
         // it should exit with code 1 on validation failure.
         expect(code).toBe(1);
         

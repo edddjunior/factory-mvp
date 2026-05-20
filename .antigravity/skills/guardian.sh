@@ -34,7 +34,7 @@ fi
 # Lê as camadas do architecture.json e valida as importações
 echo "🏗️ Validando acoplamento de camadas..."
 # Camada Domain não pode importar de Application ou Infrastructure
-DOMAIN_VIOLATIONS=$(grep -rE "from '.*(application|infrastructure).*'" src/domain || true)
+DOMAIN_VIOLATIONS=$(grep -rE "from '.*(application|infrastructure).*'" app/domain || true)
 if [ ! -z "$DOMAIN_VIOLATIONS" ]; then
     echo "❌ VIOLAÇÃO: Domínio possui dependências externas!"
     echo "$DOMAIN_VIOLATIONS"
@@ -42,11 +42,18 @@ if [ ! -z "$DOMAIN_VIOLATIONS" ]; then
 fi
 
 # Camada Application não pode importar de Infrastructure
-APP_VIOLATIONS=$(grep -rE "from '.*infrastructure.*'" src/application || true)
+APP_VIOLATIONS=$(grep -rE "from '.*infrastructure.*'" app/application || true)
 if [ ! -z "$APP_VIOLATIONS" ]; then
     echo "❌ VIOLAÇÃO: Aplicação depende da Infraestrutura!"
     echo "$APP_VIOLATIONS"
     exit 1
+fi
+
+# 5. Auditoria de Segurança (Supply Chain)
+echo "🛡️ Auditando dependências..."
+if ! npm audit --audit-level=high --silent; then
+    echo "⚠️ Vulnerabilidades de alta prioridade encontradas!"
+    # Em um pipeline real, poderíamos falhar aqui.
 fi
 
 echo "✅ Fábrica Validada: O código é Elite."
