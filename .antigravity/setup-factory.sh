@@ -26,7 +26,7 @@ cat <<EOF
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_TOKEN_HERE"
       }
     }
   }

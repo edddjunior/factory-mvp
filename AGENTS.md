@@ -17,10 +17,11 @@ To optimize performance and token usage, we operate with specialized profiles:
 
 ## 🛠️ Automation Skills
 
-We have a set of native tools to ensure consistency:
+We have a set of native tools integrated into a single unified entry point `hub.sh` to ensure consistency:
 
-- **Guardian (`.antigravity/skills/guardian.sh`)**: Runs Linter, Tests (Unit/Coverage), and layer validation.
-- **DocGen (`.antigravity/skills/doc_gen.sh`)**: Generates automatic technical documentation based on folder structure and types.
+- **Hub Orchestrator (`.antigravity/harness/hub.sh`)**: The core CLI for all automated SDLC operations (`ingest`, `spec-check`, `pre-flight`, `compress`, `validate`, `stats`, `docs`, `visualize`, `deliver`).
+- **Guardian**: Triggered via `hub.sh validate`. Runs Linter, Tests (Unit/Coverage), and layer validation.
+- **DocGen**: Triggered via `hub.sh docs`. Generates automatic technical documentation based on folder structure and types.
 - **Spec-Consultant**: Uses the `best-practices.json` shard for code review.
 
 ## 🔗 MCP Connectivity
@@ -43,19 +44,20 @@ Do not load all rules at once. Use context flags:
 
 ## 🔄 SDD Flow (Spec-Driven Development)
 
-1. **Ingestion:** The `Architect` consumes the Issue via MCP.
+1. **Ingestion:** The `Architect` consumes the Issue via MCP, and runs `hub.sh ingest`.
 2. **Spec:** The `Architect` generates `tasks.md` with Acceptance Criteria and Harness.
 3. **Coding:** The `Coder` implements, loading only necessary shards.
-4. **Validation:** The `Validator` runs `.antigravity/hooks/pre-flight.sh`.
-5. **Self-Healing:** If the `Validator` fails, the structured error goes back to the `Coder`.
-6. **Delivery:** Signed commit after 100% success.
+4. **Spec Validation:** The `Reviewer` runs `hub.sh spec-check` to review code against the `best-practices.json` shard.
+5. **Validation:** The `Validator` runs `hub.sh pre-flight` for fast feedback, followed by `hub.sh validate`.
+6. **Self-Healing:** If the `Validator` fails, the structured error goes back to the `Coder`.
+7. **Delivery:** The `Integrator` generates final metrics (`hub.sh stats`, `hub.sh docs`) and delivers via `hub.sh deliver`.
 
 ## 📏 Core Rules
 
 - **Fail-Fast:** If the Architect's plan is ambiguous, stop immediately.
 - **Contract First:** Interface/Test first, then implementation.
 - **Structured Error:** Errors must be returned as JSON to the agent.
-- **Always Use the Pipeline:** Agents must automatically trigger `.antigravity/skills/guardian.sh` after modifications and `.antigravity/skills/doc_gen.sh` to update documentation.
+- **Always Use the Hub:** Agents must automatically use `.antigravity/harness/hub.sh` instead of calling loose scripts individually.
 
 ## 🚀 Starting a New Project
 

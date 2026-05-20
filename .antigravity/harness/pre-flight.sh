@@ -1,25 +1,13 @@
 #!/bin/bash
-
-# .antigravity/hooks/pre-flight.sh
-# Ultra-fast edge validation (Zero Token Cost)
-
-echo "{\"status\": \"running\", \"step\": \"linter\"}"
-
-# 1. Run Linter
-LINT_OUTPUT=$(npm run lint --silent 2>&1)
-if [ $? -ne 0 ]; then
-    echo "{\"status\": \"failed\", \"step\": \"linter\", \"error\": \"$(echo $LINT_OUTPUT | sed 's/"/\\"/g')\"}"
+# Generic pre-flight wrapper
+STACK=$(grep -o '"stack": "[^"]*' .antigravity/harness.json | cut -d'"' -f4)
+if [ -z "$STACK" ]; then
+    STACK="node-ts"
+fi
+TARGET=".antigravity/stacks/$STACK/pre-flight.sh"
+if [ -f "$TARGET" ]; then
+    exec bash "$TARGET" "$@"
+else
+    echo "{\"status\": \"failed\", \"step\": \"system\", \"error\": \"Missing stack specific pre-flight\"}"
     exit 1
 fi
-
-echo "{\"status\": \"running\", \"step\": \"tests\"}"
-
-# 2. Run Tests (Unit)
-TEST_OUTPUT=$(npm run test -- --run --silent 2>&1)
-if [ $? -ne 0 ]; then
-    echo "{\"status\": \"failed\", \"step\": \"tests\", \"error\": \"$(echo $TEST_OUTPUT | sed 's/"/\\"/g')\"}"
-    exit 1
-fi
-
-echo "{\"status\": \"success\"}"
-exit 0

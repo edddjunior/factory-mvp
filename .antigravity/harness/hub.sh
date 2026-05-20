@@ -31,6 +31,15 @@ case $COMMAND in
         chmod +x "$HARNESS_PATH/researcher.sh"
         "$HARNESS_PATH/researcher.sh" "$SHIFT_ARGS"
         ;;
+    "spec-check")
+        echo "📖 [Spec-Consultant] Checking implementation against spec kit..."
+        echo "AGENT INSTRUCTION: Read .antigravity/specs/best-practices.json and verify the implementation conforms to the rules."
+        ;;
+    "pre-flight")
+        echo "✈️ [Validator] Running ultra-fast edge validation..."
+        chmod +x "$HARNESS_PATH/pre-flight.sh"
+        "$HARNESS_PATH/pre-flight.sh"
+        ;;
     "compress")
         echo "🗜️ [Guardian] Compressing context..."
         chmod +x "$HARNESS_PATH/compressor.sh"
@@ -71,7 +80,7 @@ case $COMMAND in
         echo "✅ [Integrator] Committed to branch $BRANCH_NAME. Ready for PR."
         ;;
     *)
-        echo "Usage: $0 {ingest|compress|validate|stats|docs|visualize|deliver}"
+        echo "Usage: $0 {ingest|spec-check|pre-flight|compress|validate|stats|docs|visualize|deliver}"
         exit 1
         ;;
 esac
